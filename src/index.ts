@@ -24,6 +24,15 @@ const connectionListener = (sock: net.Socket) => {
       return;
     }
 
+    if (url.includes("..")) {
+      sock.write(
+        "<html><body><h1>Bad Request</h1><p>No directory traversal allowed!.</p></body></html>",
+      );
+
+      sock.end();
+      return;
+    }
+
     fs.readFile(`./public/${url}`, (err, data) => {
       if (err) {
         sock.write(
