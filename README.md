@@ -1,5 +1,5 @@
 # HTTP/0.9 Node Server
-Faithful to the http/0.9 spec (or lack thereof), this server implementation is very insecure and NOT something to use in production!
+Faithful to the http/0.9 spec (or [lack thereof](https://http.dev/0.9)), this server implementation is very insecure and NOT something to use in production!
 
 ## Setup
 1. `npm i`
