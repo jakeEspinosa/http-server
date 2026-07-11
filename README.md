@@ -1,4 +1,4 @@
-# HTTP /0.9 Node Server
+# HTTP/0.9 Node Server
 Faithful to the http/0.9 spec (or lack thereof), this server implementation is very insecure and NOT something to use in production!
 
 ## Setup
