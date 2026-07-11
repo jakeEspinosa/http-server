@@ -1,11 +1,32 @@
 import net from "net";
 
-const connectionListener = (c: net.Socket) => {
-  console.log('client connected');
+const connectionListener = (sock: net.Socket) => {
+  let buffer: string = '';
 
-  c.write('hello\r\n');
-  c.resetAndDestroy();
-  console.log('client force disconnected');
+  sock.on('data', (chunk) => {
+    buffer += chunk.toString();
+
+    const terminatorIndex = buffer.indexOf('\r\n');
+    if (terminatorIndex === -1) {
+      return;
+    }
+
+    const req = buffer.slice(0, terminatorIndex);
+    const [method, url]: string[] = req.split(' ');
+
+    if (method !== 'GET' || !url) {
+      sock.write(
+        '<html><body><h1>Bad Request</h1><p>Malformed request line.</p></body></html>'
+      );
+      
+      sock.end();
+      return;
+    }
+
+    sock.write(url, 'ascii');
+
+    sock.end();
+  })
 };
 
 const server = new net.Server(connectionListener);
