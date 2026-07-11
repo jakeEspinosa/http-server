@@ -1,4 +1,5 @@
 import net from "net";
+import fs from "node:fs";
 
 const connectionListener = (sock: net.Socket) => {
   let buffer: string = "";
@@ -23,9 +24,19 @@ const connectionListener = (sock: net.Socket) => {
       return;
     }
 
-    sock.write(url, "ascii");
+    fs.readFile(`./public/${url}`, (err, data) => {
+      if (err) {
+        sock.write(
+          "<html><body><h1>File not found</h1><p>The requested HTML file does not exist.</p></body></html>",
+        );
 
-    sock.end();
+        sock.end();
+        return;
+      }
+
+      sock.write(data, "ascii");
+      sock.end();
+    });
   });
 };
 
